@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "zaluanwuzhang:ender_sodium",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "zaluanwuzhang:ender_sodium_shovel",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:spike"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.spike_step.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.spike_step.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spike_step": {
+      "trigger": "zaluanwuzhang:spike_step",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "spike_step"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

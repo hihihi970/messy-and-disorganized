@@ -1,0 +1,21 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "zaluanwuzhang:item/sprayer_overlay",
+        "tints": [
+          {
+            "type": "minecraft:potion",
+            "default": -13083194
+          }
+        ]
+      },
+      {
+        "type": "minecraft:model",
+        "model": "zaluanwuzhang:item/sprayer"
+      }
+    ]
+  }
+}

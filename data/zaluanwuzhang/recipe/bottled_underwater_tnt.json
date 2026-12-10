@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "zaluanwuzhang:underwater_tnt"
+  ],
+  "result": {
+    "id": "zaluanwuzhang:bottled_underwater_tnt",
+    "count": 1
+  }
+}

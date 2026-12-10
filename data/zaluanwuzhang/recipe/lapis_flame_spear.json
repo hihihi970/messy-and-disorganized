@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:blaze_rod",
+    "minecraft:lapis_lazuli",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "zaluanwuzhang:lapis_flame_spear",
+    "count": 1
+  }
+}

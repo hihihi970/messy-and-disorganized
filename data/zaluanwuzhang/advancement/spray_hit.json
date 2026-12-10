@@ -1,0 +1,21 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:sprayer"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.spray_hit.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.spray_hit.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "spray_hit": {
+      "trigger": "zaluanwuzhang:spray_hit",
+      "conditions": {}
+    }
+  }
+}

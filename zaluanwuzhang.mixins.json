@@ -1,0 +1,41 @@
+{
+  "required": true,
+  "package": "com.zaluanwuzhang.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ZaluanNoKnockbackMixin",
+    "ZaluanKnockbackCancelMixin",
+    "ZaluanVillageGolemMixin",
+    "ZaluanVillagerDeathMixin",
+    "FireworkIgniteMixin",
+    "FireworkRideMixin",
+    "FireworkExplosionMixin",
+    "FireworkRocketAccessor",
+    "FireworkHookMixin",
+    "LightHammerMixin",
+    "ZaluanGoldGolemSpawnMixin",
+    "SnowballBombMixin",
+    "ZaluanDefaultAttributesMixin",
+    "TeamHateMixin",
+    "TeamGlowColorMixin",
+    "ArenaServerPlayerMixin",
+    "ArenaNoBuildMixin",
+    "EquipInteractMixin",
+    "StickyTntIgniteMixin",
+    "UnderwaterTntPrimeMixin",
+    "UnderwaterTntExplodeMixin",
+    "KillCreditMixin",
+    "AdvancementOrderMixin",
+    "DashEnchantmentMixin",
+    "SawAttackMixin",
+    "SpawnPlacementsInvoker"
+  ],
+  "client": [
+    "ZaluanContinuousAttackMixin",
+    "SpecialModelRenderersMixin",
+    "EntityIdAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

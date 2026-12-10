@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/sharp_weapon",
+    "#minecraft:enchantable/melee_weapon",
+    "#minecraft:axes",
+    "minecraft:mace",
+    "zaluanwuzhang:knife",
+    "zaluanwuzhang:hot_knife",
+    "zaluanwuzhang:knuckles",
+    "zaluanwuzhang:spiked_knuckles",
+    "zaluanwuzhang:light_hammer",
+    "zaluanwuzhang:lapis_flame_spear"
+  ]
+}

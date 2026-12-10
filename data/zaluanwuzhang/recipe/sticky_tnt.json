@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:slime_ball",
+    "minecraft:tnt"
+  ],
+  "result": {
+    "id": "zaluanwuzhang:sticky_tnt",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "zaluanwuzhang:boxer_duel",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:cleaver"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.cleaver_boxer.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.cleaver_boxer.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "cleaver_boxer": {
+      "trigger": "zaluanwuzhang:cleaver_boxer",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "cleaver_boxer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

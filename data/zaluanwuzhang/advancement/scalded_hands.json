@@ -1,0 +1,25 @@
+{
+  "parent": "zaluanwuzhang:knife_capture",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:hot_knife"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.scalded_hands.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.scalded_hands.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "scalded_hands": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "zaluanwuzhang:scalded_hands": {}
+        }
+      }
+    }
+  }
+}

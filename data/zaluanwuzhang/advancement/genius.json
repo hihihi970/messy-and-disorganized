@@ -1,0 +1,32 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "criteria": {
+    "crafted_spiked_knuckles": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "zaluanwuzhang:spiked_knuckles"
+      }
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.zaluanwuzhang.genius.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "zaluanwuzhang:spiked_knuckles"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.zaluanwuzhang.genius.title"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_spiked_knuckles"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

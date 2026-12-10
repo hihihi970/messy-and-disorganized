@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:trident",
+    "zaluanwuzhang:wooden_javelin",
+    "zaluanwuzhang:stone_javelin",
+    "zaluanwuzhang:copper_javelin",
+    "zaluanwuzhang:iron_javelin",
+    "zaluanwuzhang:golden_javelin",
+    "zaluanwuzhang:diamond_javelin",
+    "zaluanwuzhang:netherite_javelin"
+  ]
+}

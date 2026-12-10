@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "description": {
+      "translate": "advancements.zaluanwuzhang.root.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "zaluanwuzhang:knuckles"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.zaluanwuzhang.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,7 @@
+{
+  "type": "zaluanwuzhang:boxer_ring",
+  "biomes": "#zaluanwuzhang:has_structure/boxer_ring",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

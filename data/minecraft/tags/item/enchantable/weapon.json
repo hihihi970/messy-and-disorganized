@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/sharp_weapon",
+    "minecraft:mace",
+    "zaluanwuzhang:light_hammer"
+  ]
+}

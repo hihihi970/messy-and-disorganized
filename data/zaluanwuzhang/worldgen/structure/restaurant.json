@@ -1,0 +1,22 @@
+{
+  "type": "zaluanwuzhang:restaurant",
+  "biomes": "#zaluanwuzhang:has_structure/restaurant",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "zaluanwuzhang:cook_creeper",
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 1,
+            "max_inclusive": 3
+          },
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

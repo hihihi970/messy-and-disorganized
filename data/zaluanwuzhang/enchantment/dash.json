@@ -1,0 +1,22 @@
+{
+  "anvil_cost": 3,
+  "description": {
+    "translate": "enchantment.zaluanwuzhang.dash"
+  },
+  "effects": {},
+  "max_cost": {
+    "base": 30,
+    "per_level_above_first": 9
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 12,
+    "per_level_above_first": 9
+  },
+  "primary_items": "#zaluanwuzhang:enchantable/dash_weapon",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#zaluanwuzhang:enchantable/dash_weapon",
+  "weight": 5
+}

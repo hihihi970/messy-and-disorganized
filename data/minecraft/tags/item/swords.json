@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword",
+    "minecraft:copper_sword",
+    "zaluanwuzhang:knife",
+    "zaluanwuzhang:hot_knife",
+    "zaluanwuzhang:knuckles",
+    "zaluanwuzhang:spiked_knuckles"
+  ]
+}

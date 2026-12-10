@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "zaluanwuzhang:knuckles",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "zaluanwuzhang:spiked_knuckles",
+    "count": 1
+  }
+}

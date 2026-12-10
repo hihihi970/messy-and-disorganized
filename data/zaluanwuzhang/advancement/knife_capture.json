@@ -1,0 +1,21 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:knife"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.knife_capture.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.knife_capture.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "knife_capture": {
+      "trigger": "zaluanwuzhang:knife_capture",
+      "conditions": {}
+    }
+  }
+}

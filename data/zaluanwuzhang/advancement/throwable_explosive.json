@@ -1,0 +1,32 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "criteria": {
+    "crafted_bottled_firework": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "zaluanwuzhang:bottled_firework"
+      }
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.zaluanwuzhang.throwable_explosive.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "zaluanwuzhang:bottled_firework"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.zaluanwuzhang.throwable_explosive.title"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_bottled_firework"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

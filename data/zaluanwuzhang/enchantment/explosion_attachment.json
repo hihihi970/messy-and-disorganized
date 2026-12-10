@@ -1,0 +1,77 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.zaluanwuzhang.explosion_attachment"
+  },
+  "effects": {
+    "minecraft:post_attack": [
+      {
+        "affected": "victim",
+        "enchanted": "attacker",
+        "effect": {
+          "type": "minecraft:explode",
+          "attribute_to_user": true,
+          "radius": {
+            "type": "minecraft:linear",
+            "base": 2.5,
+            "per_level_above_first": 0.5
+          },
+          "block_interaction": "none",
+          "create_fire": false,
+          "small_particle": {
+            "type": "minecraft:explosion"
+          },
+          "large_particle": {
+            "type": "minecraft:explosion_emitter"
+          },
+          "sound": "minecraft:entity.generic.explode"
+        },
+        "requirements": {
+          "type": "minecraft:damage_source_properties",
+          "predicate": {
+            "is_direct": true
+          }
+        }
+      },
+      {
+        "affected": "victim",
+        "enchanted": "attacker",
+        "effect": {
+          "type": "minecraft:damage_entity",
+          "min_damage": {
+            "type": "minecraft:linear",
+            "base": 3.0,
+            "per_level_above_first": 1.5
+          },
+          "max_damage": {
+            "type": "minecraft:linear",
+            "base": 5.0,
+            "per_level_above_first": 2.0
+          },
+          "damage_type": "zaluanwuzhang:explosion_attachment"
+        },
+        "requirements": {
+          "type": "minecraft:damage_source_properties",
+          "predicate": {
+            "is_direct": true
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 30,
+    "per_level_above_first": 9
+  },
+  "max_level": 5,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 9
+  },
+  "primary_items": "#minecraft:enchantable/weapon",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#minecraft:enchantable/weapon",
+  "weight": 2
+}

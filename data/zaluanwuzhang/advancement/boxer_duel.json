@@ -1,0 +1,30 @@
+{
+  "parent": "zaluanwuzhang:genius",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:knuckles"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.boxer_duel.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.boxer_duel.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "boxer_duel": {
+      "trigger": "zaluanwuzhang:boxer_duel",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "boxer_duel"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

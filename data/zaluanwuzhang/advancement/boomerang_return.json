@@ -1,0 +1,21 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:boomerang"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.boomerang_return.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.boomerang_return.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "boomerang_return": {
+      "trigger": "zaluanwuzhang:boomerang_return",
+      "conditions": {}
+    }
+  }
+}

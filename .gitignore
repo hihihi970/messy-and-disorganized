@@ -1,0 +1,21 @@
+# 构建产物
+*.jar
+build/
+zaluanwuzhang-build/
+
+# 日志与临时文件
+*.log
+*_out.txt
+*.tmp
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.class
+out/

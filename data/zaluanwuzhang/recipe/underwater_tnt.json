@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "zaluanwuzhang:ender_sodium",
+    "minecraft:tnt"
+  ],
+  "result": {
+    "id": "zaluanwuzhang:underwater_tnt",
+    "count": 1
+  }
+}

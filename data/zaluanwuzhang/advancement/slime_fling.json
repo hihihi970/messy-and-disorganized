@@ -1,0 +1,30 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:slime_shield"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.slime_fling.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.slime_fling.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "slime_fling": {
+      "trigger": "zaluanwuzhang:shield_fling",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "slime_fling"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

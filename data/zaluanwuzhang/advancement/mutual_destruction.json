@@ -1,0 +1,38 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "criteria": {
+    "killed_wisdom_iron_golem": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "zaluanwuzhang:wisdom_iron_golem"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.zaluanwuzhang.mutual_destruction.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "minecraft:tnt"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.zaluanwuzhang.mutual_destruction.title"
+    }
+  },
+  "requirements": [
+    [
+      "killed_wisdom_iron_golem"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

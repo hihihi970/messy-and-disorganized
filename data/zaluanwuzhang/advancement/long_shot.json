@@ -1,0 +1,30 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:iron_javelin"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.long_shot.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.long_shot.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "long_shot": {
+      "trigger": "zaluanwuzhang:long_shot",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "long_shot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

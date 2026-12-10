@@ -1,0 +1,30 @@
+{
+  "parent": "zaluanwuzhang:root",
+  "display": {
+    "icon": {
+      "id": "zaluanwuzhang:saw"
+    },
+    "title": {
+      "translate": "advancements.zaluanwuzhang.saw_kill.title"
+    },
+    "description": {
+      "translate": "advancements.zaluanwuzhang.saw_kill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "saw_kill": {
+      "trigger": "zaluanwuzhang:saw_kill",
+      "conditions": {}
+    }
+  },
+  "requirements": [
+    [
+      "saw_kill"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

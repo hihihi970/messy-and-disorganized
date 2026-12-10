@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "zaluanwuzhang:explosion_attachment",
+    "zaluanwuzhang:dash",
+    "zaluanwuzhang:lightning_attachment",
+    "minecraft:wind_burst"
+  ]
+}

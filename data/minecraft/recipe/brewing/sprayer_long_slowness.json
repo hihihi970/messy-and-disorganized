@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "potions": "minecraft:long_slowness"
+    }
+  },
+  "reagent": {
+    "item": "minecraft:blaze_rod"
+  },
+  "output": {
+    "id": "zaluanwuzhang:sprayer",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:long_slowness"
+      }
+    }
+  }
+}

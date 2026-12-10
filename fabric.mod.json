@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "zaluanwuzhang",
+  "version": "1.1.0",
+  "name": "Messy & Disorganized",
+  "description": "寓意东西很多、乱七八糟什么都有！这是一个 Java 模组，当前已包含：\n【附魔】爆炸附加——打中生物会爆炸且不炸自己；闪电附加——砍中目标召唤雷电；冲锋——手持带此附魔的武器左键攻击，向前冲出一段。\n【武器】拳套（2 伤、0.4 秒连击、无击退）、刺拳（4.5 伤，耐久耗尽变拳套）、轻锤（坠落越高伤害越高，把敌人送上天）。\n【实用性内容】可装生物烟花（绑生物背上点火飞天爆炸）、焰火钩索（勾生物拽过来/勾方块拉自己）、装瓶烟花火箭（手雷）、禁止光源。\n【生物】疯狂史莱姆（靠近点燃烟花爆炸，死亡分裂成 3 只小疯狂史莱姆）、智慧铁傀儡（垫方块+躲闪+摔倒，死亡放冒烟 TNT）、无名之僵（跑得快、带毒、会闪）",
+  "authors": [
+    "玩家本人"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.zaluanwuzhang.ZaluanwuzhangMod"
+    ],
+    "client": [
+      "com.zaluanwuzhang.ZaluanwuzhangClient"
+    ]
+  },
+  "mixins": [
+    "zaluanwuzhang.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "fabric-api": "*",
+    "minecraft": "~26.3-",
+    "java": ">=25"
+  }
+}

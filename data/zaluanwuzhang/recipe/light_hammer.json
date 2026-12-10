@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:conduit",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "zaluanwuzhang:light_hammer",
+    "count": 1
+  }
+}
