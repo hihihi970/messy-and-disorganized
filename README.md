@@ -40,6 +40,14 @@
 - **粘液盾牌**（一次弹飞多只生物）、**封闭袋**（装岩浆/水/空气）
 - **喷壶**、**生物烟花**（绑在生物背上点火飞天爆炸）、**焰火钩索**、**装瓶烟花**、**禁止光源**、**地刺**
 
+### 末地钠系列（1.1.0 新增）
+
+- **末地钠矿石**：地下生成的紫色矿石，挖到掉落末地钠。
+- **末地钠工具**：剑、镐、铲、斧、锄一套，伤害与耐久对齐同级材料。
+- **末地钠矛**：伤害是铁矛的 1.5 倍，其余手感与铁矛完全一致。
+- **末地钠标枪**：耐久是铁标枪的 2 倍（500 点），投掷伤害同铁标枪；按住右键蓄力投掷，蓄力越久初速越快，命中生物扣 1 点耐久，耐久见底直接损毁；带忠诚会飞回手里。
+- **7 种材质的标枪**（木 / 石 / 铜 / 铁 / 金 / 钻石 / 下界合金）都支持蓄力投掷，飞行时有专属模型与贴图。
+
 ### 附魔
 
 - **爆炸附加**：打中生物会爆炸，且不炸自己
@@ -93,6 +101,6 @@ A grab-bag Fabric mod for **Minecraft 26.3**. Written and drawn by a 6th-grader.
 
 **Requires** Minecraft 26.3, Fabric Loader 0.20.1+, Fabric API, Java 25.
 
-**Highlights** — Chef Creeper (12 damage, dual cleavers, explosion-proof, spawns *only* inside the Abandoned Restaurant structure), Boxer Skeleton, Wise Iron Golem, Crazy Slime, Nameless Zombie, Berserk Iron Golem; Cleaver / Knuckles / Spiked Knuckles / Peach Wood Sword / Javelin / Boomerang / Saw / Slime Shield / Sealed Bags / Sprayer and more; Explosive, Lightning and Charge enchantments; the Abandoned Restaurant and the Bedrock Arena structures; and a hidden easter-egg advancement *“Even Kung Fu Fears a Cleaver”*.
+**Highlights** — Chef Creeper (12 damage, dual cleavers, explosion-proof, spawns *only* inside the Abandoned Restaurant structure), Boxer Skeleton, Wise Iron Golem, Crazy Slime, Nameless Zombie, Berserk Iron Golem; Cleaver / Knuckles / Spiked Knuckles / Peach Wood Sword / Javelin / Boomerang / Saw / Slime Shield / Sealed Bags / Sprayer and more; the **Ender Sodium** set (ore, sword/pickaxe/shovel/axe/hoe, Spear at 1.5× iron-spear damage and Javelin with 2× iron-javelin durability and charged throwing); Explosive, Lightning and Charge enchantments; the Abandoned Restaurant and the Bedrock Arena structures; and a hidden easter-egg advancement *“Even Kung Fu Fears a Cleaver”*.
 
 Licensed under MIT.

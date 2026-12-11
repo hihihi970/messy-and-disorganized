@@ -1,0 +1,33 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "zaluanwuzhang:item/ender_sodium_javelin"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:using_item",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "zaluanwuzhang:item/ender_sodium_javelin_throwing"
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "zaluanwuzhang:item/ender_sodium_javelin_in_hand"
+      }
+    }
+  },
+  "swap_animation_scale": 1.95
+}

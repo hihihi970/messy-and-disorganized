@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/spear_in_hand",
+  "textures": {
+    "layer0": "zaluanwuzhang:item/ender_sodium_javelin"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        -20,
+        90,
+        -35
+      ],
+      "translation": [
+        3.13,
+        2.0,
+        0.13
+      ],
+      "scale": [
+        1.36,
+        1.36,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -20,
+        -90,
+        35
+      ],
+      "translation": [
+        3.13,
+        2.0,
+        0.13
+      ],
+      "scale": [
+        1.36,
+        1.36,
+        0.68
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        180
+      ],
+      "translation": [
+        -6,
+        -17,
+        9
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        180
+      ],
+      "translation": [
+        -6,
+        -17,
+        -9
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

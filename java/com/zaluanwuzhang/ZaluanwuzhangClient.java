@@ -50,6 +50,7 @@ public class ZaluanwuzhangClient implements ClientModInitializer {
 	private static int diagBoxerShotTicks = 0;
 	private static int diagRingShotTicks = 0;
 	private static int diagBerserkShotTicks = 0;
+	private static int diagSpearShotTicks = 0;
 	private static boolean diagBerserkShotBoss = false;
 	private static int diagBerserkShotExec = 0;
 	private static boolean diagBerserkExecWas = false;
@@ -132,6 +133,68 @@ public class ZaluanwuzhangClient implements ClientModInitializer {
 			if (client.player == null) {
 				nKeyDown = false;
 				return;
+			}
+			// 临时诊断（-Dzlw.diag.spear=true）：背面/正面/第一人称各拍一张，核对 32×32 手持贴图
+			if (Boolean.getBoolean("zlw.diag.spear") && client.level != null) {
+				diagSpearShotTicks++;
+				if (diagSpearShotTicks == 55) {
+					try {
+						client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+						diag("spear camera -> third person back");
+					} catch (Throwable t) {
+						diag("spear camera FAILED: " + t);
+					}
+				}
+				if (diagSpearShotTicks == 110) {
+					try {
+						client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+						diag("spear camera -> third person front");
+					} catch (Throwable t) {
+						diag("spear camera FAILED: " + t);
+					}
+				}
+				if (diagSpearShotTicks == 170) {
+					try {
+						client.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+						diag("spear camera -> first person");
+					} catch (Throwable t) {
+						diag("spear camera FAILED: " + t);
+					}
+				}
+				if (diagSpearShotTicks == 80 || diagSpearShotTicks == 140 || diagSpearShotTicks == 200) {
+					try {
+						net.minecraft.client.Screenshot.grab(client, false);
+						diag("spear screenshot at tick " + diagSpearShotTicks);
+					} catch (Throwable t) {
+						diag("spear screenshot FAILED: " + t);
+					}
+				}
+				// 附带：模拟"按住右键蓄力投掷"的姿势（-Dzlw.diag.pose=true），核对枪尖朝向
+				if (Boolean.getBoolean("zlw.diag.pose")) {
+					if (diagSpearShotTicks == 60) {
+						try {
+							client.player.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);
+							diag("pose start using=" + client.player.isUsingItem()
+								+ " anim=" + client.player.getUseItem().getUseAnimation());
+						} catch (Throwable t) {
+							diag("pose start FAILED: " + t);
+						}
+					}
+					// 服务端状态同步会打断本地 useItem，这里每 tick 续上，保证截图时确实处于蓄力姿势
+					if (diagSpearShotTicks > 60 && diagSpearShotTicks <= 200 && !client.player.isUsingItem()
+							&& client.player.getMainHandItem().getItem() == ZaluanwuzhangMod.ENDER_SODIUM_JAVELIN) {
+						client.player.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);
+					}
+					if (diagSpearShotTicks == 80 || diagSpearShotTicks == 140 || diagSpearShotTicks == 200) {
+						diag("pose state using=" + client.player.isUsingItem()
+							+ " remain=" + client.player.getUseItemRemainingTicks()
+							+ " hand=" + client.player.getMainHandItem());
+					}
+					if (diagSpearShotTicks == 205) {
+						client.player.stopUsingItem();
+						diag("pose stop");
+					}
+				}
 			}
 			if (Boolean.getBoolean("zlw.diag.knife")) {
 				diagKnifeTicks++;

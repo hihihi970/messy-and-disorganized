@@ -212,6 +212,11 @@ public class ZaluanwuzhangMod implements ModInitializer {
 	private static net.minecraft.world.entity.monster.zombie.Zombie diagCookDummy;
 	/** 成就诊断只跑一次。 */
 	private static boolean diagAdvRan;
+	/** 末地钠矛诊断只跑一次。 */
+	private static boolean diagSpearRan;
+	/** 投掷诊断用：飞出去的标枪与靶子。 */
+	private static JavelinProjectile diagThrowJavelin;
+	private static net.minecraft.world.entity.monster.zombie.Zombie diagThrowTarget;
 
 	/** 回旋镖实体与物品（右键扔出画弧飞向目标，自动飞回接住，接不住落地可捡）。 */
 	public static EntityType<BoomerangProjectile> BOOMERANG;
@@ -255,6 +260,10 @@ public class ZaluanwuzhangMod implements ModInitializer {
 	/** 桃木剑：木剑手感 + 自带亡灵杀手 V（专打亡灵）。 */
 	public static Item PEACH_SWORD;
 	public static Item ENDER_SODIUM_SWORD;
+	/** 末地钠矛：伤害是铁矛的 3/2，其余全部与铁矛一致。 */
+	public static Item ENDER_SODIUM_SPEAR;
+	/** 末地钠标枪：耐久是铁矛的 2 倍，其余全部与铁矛一致。 */
+	public static Item ENDER_SODIUM_JAVELIN;
 	public static Item ENDER_SODIUM_PICKAXE;
 	public static Item ENDER_SODIUM_SHOVEL;
 	public static Item ENDER_SODIUM_AXE;
@@ -900,6 +909,38 @@ public class ZaluanwuzhangMod implements ModInitializer {
 			.sword(ToolMaterial.IRON, 3.0F, -1.5F)
 			.durability(250));
 		Registry.register(BuiltInRegistries.ITEM, enderSodiumSwordKey, ENDER_SODIUM_SWORD);
+		// 末地钠矛：伤害是铁矛的 3/2，其余全部照抄原版铁矛——耐久/攻速/攻击距离/蓄力手感/
+		// 长矛动画/长矛伤害类型/专属音效/可附魔/铁锭修理。
+		// 原版 spear() 的伤害直接取材质的 attackDamageBonus()，所以复制一份铁材质，只把加成改成
+		// (1 + 铁加成) × 1.5 − 1，让最终伤害正好落在铁矛的 1.5 倍。
+		// 9 个手感参数静默照抄原版铁矛（与铁标枪同一行数值）。
+		ToolMaterial ENDER_SODIUM_SPEAR_MATERIAL = new ToolMaterial(
+			ToolMaterial.IRON.incorrectBlocksForDrops(),
+			ToolMaterial.IRON.durability(),
+			ToolMaterial.IRON.speed(),
+			(1.0F + ToolMaterial.IRON.attackDamageBonus()) * 1.5F - 1.0F,
+			ToolMaterial.IRON.enchantmentValue(),
+			ToolMaterial.IRON.repairItems());
+		ResourceKey<Item> enderSodiumSpearKey = ResourceKey.create(Registries.ITEM, id("ender_sodium_spear"));
+		ENDER_SODIUM_SPEAR = new Item(new Item.Properties()
+			.setId(enderSodiumSpearKey)
+			.spear(ENDER_SODIUM_SPEAR_MATERIAL, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F));
+		Registry.register(BuiltInRegistries.ITEM, enderSodiumSpearKey, ENDER_SODIUM_SPEAR);
+		// 末地钠标枪：完全按铁标枪做（同一个 JavelinItem、同一套矛参数、同样的投掷基础伤害），
+		// 只有耐久翻倍（250 → 500），其余属性、投掷手感、修理材料都与铁标枪一致。
+		ToolMaterial ENDER_SODIUM_JAVELIN_MATERIAL = new ToolMaterial(
+			ToolMaterial.IRON.incorrectBlocksForDrops(),
+			ToolMaterial.IRON.durability() * 2,
+			ToolMaterial.IRON.speed(),
+			ToolMaterial.IRON.attackDamageBonus(),
+			ToolMaterial.IRON.enchantmentValue(),
+			ToolMaterial.IRON.repairItems());
+		ResourceKey<Item> enderSodiumJavelinKey = ResourceKey.create(Registries.ITEM, id("ender_sodium_javelin"));
+		Item.Properties enderSodiumJavelinProps = new Item.Properties()
+			.setId(enderSodiumJavelinKey)
+			.spear(ENDER_SODIUM_JAVELIN_MATERIAL, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F);
+		ENDER_SODIUM_JAVELIN = new JavelinItem(enderSodiumJavelinProps, JAVELIN_THROW_DAMAGE[3]);
+		Registry.register(BuiltInRegistries.ITEM, enderSodiumJavelinKey, ENDER_SODIUM_JAVELIN);
 		// 末地钠镐：挖掘速度是铁镐的 2 倍（6 → 12），耐久只有铁镐一半（250 → 125），
 		// 工具等级按钻石镐算，远古残骸及以下的所有矿石都能挖
 		ToolMaterial ENDER_SODIUM_PICKAXE_MATERIAL = new ToolMaterial(
@@ -1835,6 +1876,81 @@ public class ZaluanwuzhangMod implements ModInitializer {
 			System.out.println("[ZLW-DIAG-ADV] done");
 		});
 
+		// 临时诊断（-Dzlw.diag.spear=true）：对比末地钠矛与原版铁矛的耐久/堆叠/长矛标签/最终伤害
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (!Boolean.getBoolean("zlw.diag.spear") || diagSpearRan || server.getTickCount() < 45) {
+				return;
+			}
+			var players = server.getPlayerList().getPlayers();
+			if (players.isEmpty()) {
+				return;
+			}
+			diagSpearRan = true;
+			ServerPlayer sp = players.get(0);
+			double base = sp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+			double ironBonus = mainHandAttackDamage(new ItemStack(Items.IRON_SPEAR));
+			double sodiumBonus = mainHandAttackDamage(new ItemStack(ENDER_SODIUM_SPEAR));
+			System.out.println("[ZLW-DIAG-SPEAR] iron " + spearReport(Items.IRON_SPEAR, new ItemStack(Items.IRON_SPEAR)));
+			System.out.println("[ZLW-DIAG-SPEAR] sodium " + spearReport(ENDER_SODIUM_SPEAR, new ItemStack(ENDER_SODIUM_SPEAR)));
+			System.out.println("[ZLW-DIAG-SPEAR] javelin " + spearReport(ENDER_SODIUM_JAVELIN, new ItemStack(ENDER_SODIUM_JAVELIN)));
+			System.out.println("[ZLW-DIAG-SPEAR] ironJavelin " + spearReport(JAVELINS[3], new ItemStack(JAVELINS[3])));
+			System.out.println("[ZLW-DIAG-SPEAR] throwDamage iron=" + ((JavelinItem)JAVELINS[3]).getThrowDamage()
+				+ " sodium=" + ((JavelinItem)ENDER_SODIUM_JAVELIN).getThrowDamage());
+			System.out.println("[ZLW-DIAG-SPEAR] base=" + base + " ironTotal=" + (base + ironBonus)
+				+ " sodiumTotal=" + (base + sodiumBonus)
+				+ " ratio=" + ((base + sodiumBonus) / (base + ironBonus))
+				+ " javelinTotal=" + (base + mainHandAttackDamage(new ItemStack(ENDER_SODIUM_JAVELIN))));
+			sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(ENDER_SODIUM_JAVELIN));
+			sp.setXRot(0.0F);
+			sp.setYRot(0.0F);
+			System.out.println("[ZLW-DIAG-SPEAR] done");
+		});
+
+		// 临时诊断（-Dzlw.diag.throw=true）：投一把末地钠标枪打僵尸，核对命中扣 1 点耐久；
+		// 同时在玩家正前方钉一把标枪，供客户端截图看飞行模型贴图
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (!Boolean.getBoolean("zlw.diag.throw")) {
+				return;
+			}
+			int t = server.getTickCount();
+			if (t == 45) {
+				var players = server.getPlayerList().getPlayers();
+				if (players.isEmpty()) {
+					return;
+				}
+				ServerPlayer sp = players.get(0);
+				ServerLevel level = server.overworld();
+				net.minecraft.world.entity.monster.zombie.Zombie z = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(level, EntitySpawnReason.COMMAND);
+				if (z == null) {
+					return;
+				}
+				z.setPos(sp.getX(), sp.getY(), sp.getZ() + 6.0D);
+				z.setNoAi(true);
+				z.setPersistenceRequired();
+				level.addFreshEntity(z);
+				diagThrowTarget = z;
+				JavelinProjectile jp = new JavelinProjectile(level, sp,
+					new ItemStack(ENDER_SODIUM_JAVELIN), 6.0D, 6.0D, 0);
+				jp.setPos(sp.getX(), sp.getY() + 1.2D, sp.getZ() + 1.5D);
+				jp.setDeltaMovement(0.0D, 0.0D, 6.0D);
+				level.addFreshEntity(jp);
+				diagThrowJavelin = jp;
+				JavelinProjectile show = new JavelinProjectile(level, sp,
+					new ItemStack(ENDER_SODIUM_JAVELIN), 1.0D, 6.0D, 0);
+				show.setPos(sp.getX() + 2.0D, sp.getY() + 0.9D, sp.getZ() + 2.5D);
+				show.forceStuck(90.0F, 0.0F);
+				level.addFreshEntity(show);
+				System.out.println("[ZLW-DIAG-THROW] spawned耐久=" + jp.getItem().getDamageValue()
+					+ "/" + jp.getItem().getMaxDamage());
+			}
+			if (t >= 50 && t <= 80 && t % 5 == 0) {
+				System.out.println("[ZLW-DIAG-THROW] t=" + t
+					+ " targetHealth=" + (diagThrowTarget == null ? -1.0F : diagThrowTarget.getHealth())
+					+ " javelinAlive=" + (diagThrowJavelin != null && !diagThrowJavelin.isRemoved())
+					+ " durability=" + (diagThrowJavelin == null ? -1 : diagThrowJavelin.getItem().getDamageValue()));
+			}
+		});
+
 		// 临时诊断（-Dzlw.diag.bagclick=true 才生效）：只摆场子，右键由客户端真实 gameMode.useItemOn 发起
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (!Boolean.getBoolean("zlw.diag.bagclick")) {
@@ -2571,6 +2687,8 @@ public class ZaluanwuzhangMod implements ModInitializer {
 				output.accept(new ItemStack(CLEAVER));
 				output.accept(new ItemStack(PEACH_SWORD));
 				output.accept(new ItemStack(ENDER_SODIUM_SWORD));
+				output.accept(new ItemStack(ENDER_SODIUM_SPEAR));
+				output.accept(new ItemStack(ENDER_SODIUM_JAVELIN));
 				output.accept(new ItemStack(SLIME_SHIELD));
 				output.accept(hotKnifeStack());
 			});
@@ -2622,6 +2740,28 @@ public class ZaluanwuzhangMod implements ModInitializer {
 		} catch (Throwable ignored) {
 			// fabric-api 缺失时静默跳过（仅离线自测场景）
 		}
+	}
+
+	/** 诊断用：物品的耐久/堆叠/长矛标签/全部组件的文本摘要。 */
+	private static String spearReport(Item item, ItemStack st) {
+		return item.getDescriptionId() + " dur=" + st.getMaxDamage() + " stack=" + st.getMaxStackSize()
+			+ " spearsTag=" + st.is(net.minecraft.tags.ItemTags.SPEARS)
+			+ " components=" + item.components();
+	}
+
+	/** 诊断用：物品主手 ATTACK_DAMAGE 的附加值（不含玩家基础攻击力）。 */
+	private static double mainHandAttackDamage(ItemStack st) {
+		double[] sum = {0.0D};
+		var mods = st.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS);
+		if (mods != null) {
+			mods.forEach(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (attr, mod) -> {
+				if (attr.value() == net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE.value()
+						&& mod.operation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE) {
+					sum[0] += mod.amount();
+				}
+			});
+		}
+		return sum[0];
 	}
 
 	/** 诊断用：某个成就是否已被该玩家完成。 */

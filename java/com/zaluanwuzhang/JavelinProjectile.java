@@ -183,6 +183,24 @@ public class JavelinProjectile extends Projectile implements ItemSupplier {
 			if (Boolean.getBoolean("zlw.diag.javelin")) {
 				System.out.println("[ZLW-DIAG-HIT] healthAfter=" + ((LivingEntity) target).getHealth());
 			}
+			// 投掷命中生物：这把飞出去的标枪掉 1 点耐久（耐久见底就直接打烂，不再落地可捡）
+			ItemStack carried = getItem();
+			if (!carried.isEmpty() && carried.getMaxDamage() > 0) {
+				int nextDamage = carried.getDamageValue() + 1;
+				if (Boolean.getBoolean("zlw.diag.javelin")) {
+					System.out.println("[ZLW-DIAG-HIT] durability " + carried.getDamageValue()
+						+ " -> " + Math.min(nextDamage, carried.getMaxDamage()) + "/" + carried.getMaxDamage());
+				}
+				if (nextDamage >= carried.getMaxDamage()) {
+					serverLevel.playSound(null, target.blockPosition(), SoundEvents.TRIDENT_HIT,
+						net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 0.6F);
+					discard();
+					return;
+				}
+				ItemStack worn = carried.copy();
+				worn.setDamageValue(nextDamage);
+				this.getEntityData().set(DATA_ITEM, worn);
+			}
 			serverLevel.playSound(null, target.blockPosition(), SoundEvents.TRIDENT_HIT,
 				net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.2F);
 			afterHit(target.position(), serverLevel, player);
