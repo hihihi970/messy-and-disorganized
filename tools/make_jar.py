@@ -1,7 +1,7 @@
 import zipfile, os, sys, subprocess, shutil
 
 src = r"E:\DoubaoWork\chats\2026-10-24\new-chat\zaluanwuzhang"
-out = r"E:\DoubaoWork\chats\2026-10-24\new-chat\Messy-and-Disorganized-1.1.0.jar"
+out = r"E:\DoubaoWork\chats\2026-10-24\new-chat\Messy-and-Disorganized-1.2.0.jar"
 build = r"E:\DoubaoWork\chats\2026-10-24\new-chat\zaluanwuzhang-build"
 skip = {"validate_json.py", "make_jar.py", "install_weapons.py", "build_launch.py",
         "launch_test.ps1", "run_test.ps1", "make_out.txt", "validate_out.txt"}

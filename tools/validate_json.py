@@ -32,7 +32,7 @@ print("enchantments ok")
 
 # ---------- Java mod: entrypoint + items ----------
 fm = json.load(open(os.path.join(base, "fabric.mod.json"), encoding="utf-8"))
-assert fm["version"] == "1.1.0"
+assert fm["version"] == "1.2.0"
 assert fm["icon"] == "icon.png"
 assert fm["entrypoints"]["main"] == ["com.zaluanwuzhang.ZaluanwuzhangMod"]
 assert fm["depends"]["java"] == ">=25"
