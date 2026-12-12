@@ -1,104 +1,92 @@
-# 凌乱且无条理 · Messy and Disorganized
+# Messy and Disorganized
 
-一个给 **Minecraft 26.3（Fabric）** 做的“什么都往里塞”的模组。名字是实话：东西多、路子野，但每一样都能用。
+A grab-bag Fabric mod for **Minecraft 26.3**. The name is honest: lots of unrelated things, wild ideas, and every one of them actually works.
 
 ---
 
-## 环境要求
+## Requirements
 
-| 项 | 版本 |
+| Item | Version |
 |---|---|
 | Minecraft | 26.3 |
-| Fabric Loader | 0.20.1（代码最低要求 0.19.3） |
-| Fabric API | 0.165.0+26.3 及以上 |
+| Fabric Loader | 0.20.1 (minimum 0.19.3) |
+| Fabric API | 0.165.0+26.3 or newer |
 | Java | 25 |
 
-把构建好的 `Messy-and-Disorganized-x.x.x.jar` 丢进 `.minecraft/mods/` 即可，客户端与服务端通用。
+Drop `Messy-and-Disorganized-x.x.x.jar` into `.minecraft/mods/`. Works on both client and server.
 
 ---
 
-## 里面有什么
+## What's inside
 
-### 生物
+### Mobs
 
-- **厨师苦力怕** —— 近战 12 点伤害、随机左/右挥刀、免疫爆炸。**只在“废弃的餐厅”里由刷怪笼产出**，野外不会自然生成。死亡掉落 1 生牛肉 + 3 火药 + 2 菜刀。
-- **拳击手骷髅** —— 会出拳的骷髅，拳套打它有专属成就。
-- **智慧铁傀儡** —— 会垫方块、会躲闪、会摔倒，死亡时在脚下放冒烟 TNT。
-- **疯狂史莱姆** —— 靠近就点燃烟花爆炸，死亡分裂成 3 只小的。
-- **无名僵尸** —— 跑得快、带毒、会瞬闪。
-- **狂暴铁傀儡** —— 更凶的版本，攻击带前摇与扫击。
+- **Chef Creeper** — 12 damage melee, random left/right cleaver swings, immune to explosions. Spawns **only** from spawners inside the Abandoned Restaurant, never in the wild. Drops 1 raw beef + 3 gunpowder + 2 cleavers.
+- **Boxer Skeleton** — a skeleton that throws punches; beating it with knuckles unlocks its own advancement.
+- **Wisdom Iron Golem** — places blocks, dodges, trips, and drops a smoking TNT on death.
+- **Crazy Slime** — ignites a firework when it gets close, splits into three smaller slimes when killed.
+- **Nameless Zombie** — fast, poisonous, flickers.
+- **Berserk Iron Golem** — the nastier version, with telegraphed smashes and sweeps.
 
-### 武器与道具
+### Weapons and items
 
-- **菜刀**：12 点伤害，131 耐久。
-- **拳套**：2 点伤害、0.4 秒连击、无击退。
-- **刺拳**：4.5 点伤害，耐久耗尽后退化成拳套。
-- **桃木剑**、**末地钠剑**、**锯子**、**轻锤**（坠落越高伤害越高）
-- **标枪**（可投掷，50 格外击杀有成就）、**回旋镖**（画出弧线自动飞回手里）
-- **粘液盾牌**（一次弹飞多只生物）、**封闭袋**（装岩浆/水/空气）
-- **喷壶**、**生物烟花**（绑在生物背上点火飞天爆炸）、**焰火钩索**、**装瓶烟花**、**禁止光源**、**地刺**
+- **Cleaver** — 12 damage, 131 durability.
+- **Knuckles** — 2 damage, 0.4 s combo, no knockback.
+- **Spiked Knuckles** — 4.5 damage, degrades into plain Knuckles when worn out.
+- **Peach Wood Sword**, **Ender Sodium Sword**, **Saw**, **Light Hammer** (the higher you fall from, the harder it hits).
+- **Javelin** (throwable; killing from 50 blocks away unlocks an advancement), **Boomerang** (curves out and flies back to your hand).
+- **Slime Shield** (bounces several mobs away at once), **Sealed Bags** (lava / water / air).
+- **Sprayer**, **Mob Firework** (strap it to a mob and send it flying), **Firework Hook**, **Bottled Firework Rocket**, **Light Suppressor**, **Spikes**.
 
-### 末地钠系列（1.1.0 新增）
+### Ender Sodium (new in 1.1.0)
 
-- **末地钠矿石**：地下生成的紫色矿石，挖到掉落末地钠。
-- **末地钠工具**：剑、镐、铲、斧、锄一套，伤害与耐久对齐同级材料。
-- **末地钠矛**：伤害是铁矛的 1.5 倍，其余手感与铁矛完全一致。
-- **末地钠标枪**：耐久是铁标枪的 2 倍（500 点），投掷伤害同铁标枪；按住右键蓄力投掷，蓄力越久初速越快，命中生物扣 1 点耐久，耐久见底直接损毁；带忠诚会飞回手里。
-- **7 种材质的标枪**（木 / 石 / 铜 / 铁 / 金 / 钻石 / 下界合金）都支持蓄力投掷，飞行时有专属模型与贴图。
+- **Ender Sodium Ore** — a purple ore that generates underground and drops Ender Sodium.
+- **Ender Sodium tools** — sword, pickaxe, shovel, axe and hoe, with damage and durability matching the same tier of vanilla tools.
+- **Ender Sodium Spear** — 1.5× an iron spear's damage, otherwise identical to an iron spear.
+- **Ender Sodium Javelin** — double an iron javelin's durability (500), same throw damage as an iron javelin. Hold right-click to charge: longer charge means higher speed. Hitting a mob costs 1 durability, it breaks at zero, and Loyalty brings it back to your hand.
+- **Seven javelin tiers** (wood / stone / copper / iron / gold / diamond / netherite), all with charged throwing plus their own in-flight model and texture.
 
-### 附魔
+### Enchantments
 
-- **爆炸附加**：打中生物会爆炸，且不炸自己
-- **闪电附加**：砍中目标召唤雷电
-- **冲锋**：左键攻击向前冲出，把敌人撞飞
+- **Explosion Attachment** — hits explode without hurting you.
+- **Lightning Attachment** — hits summon lightning.
+- **Charge** — attacking dashes you forward and knocks enemies away.
 
-### 结构
+### Structures
 
-- **废弃的餐厅**：破败的餐厅废墟，柜台上放战利品箱（7 种食物、每格 1–15 个），两头各一个厨师苦力怕刷怪笼。
-- **基岩房对抗竞技场**：红蓝两队对抗玩法。
+- **Abandoned Restaurant** — a ruined restaurant with a loot chest on the counter (7 kinds of food, 1–15 per slot) and a Cook Creeper spawner at each end.
+- **Bedrock Arena** — a red-vs-blue team fight arena.
 
-### 成就
+### Advancements
 
-13 个普通成就 + 1 个隐藏彩蛋：
+14 in total, including one hidden easter egg:
 
-- **功夫再大也怕菜刀** —— 用菜刀砍死一只拳击手骷髅（隐藏在“谁才是拳击手”之后）
+- **Even Kung Fu Fears a Cleaver** — kill a Boxer Skeleton with a Cleaver (hidden after "Who's The Boxer Now").
 
 ---
 
-## 仓库结构
+## Repository layout
 
 ```
-java/                    Java 源码（实体、物品、渲染、mixin）
-assets/zaluanwuzhang/    贴图、模型、语言文件
-data/zaluanwuzhang/      战利品表、结构、配方、成就、附魔
-fabric.mod.json          模组元数据
+java/                    Java sources (entities, items, rendering, mixins)
+assets/zaluanwuzhang/    textures, models, language files
+data/zaluanwuzhang/      loot tables, structures, recipes, advancements, enchantments
+fabric.mod.json          mod metadata
 zaluanwuzhang.mixins.json
-tools/                   作者本地的打包与校验脚本
-docs/                    展示截图
+tools/                   local build and validation scripts
+docs/                    screenshots
 ```
 
-## 本地构建
+## Building
 
-仓库里没有 Gradle 工程，作者是用 `tools/make_jar.py` 直接调用 `javac` 打包的：
+There is no Gradle project — the jar is built by `tools/make_jar.py`, which calls `javac` directly:
 
 ```bash
 python tools/make_jar.py
 ```
 
-脚本里的路径（JDK、Minecraft 客户端 jar、libraries）是作者本机环境写死的，**换机器需要自己改 `src` / `out` / `javac` 这几项**，再补上 Java 25 与对应版本的客户端 jar。
+The paths to the JDK, the Minecraft client jar and the libraries are hard-coded for the build machine. On another machine you will need to edit the `src` / `out` / `javac` entries and provide Java 25 plus the matching client jar.
 
-## 许可
+## License
 
-MIT，见 [LICENSE](LICENSE)。
-
----
-
-# Messy and Disorganized
-
-A grab-bag Fabric mod for **Minecraft 26.3**. Written and drawn by a 6th-grader.
-
-**Requires** Minecraft 26.3, Fabric Loader 0.20.1+, Fabric API, Java 25.
-
-**Highlights** — Chef Creeper (12 damage, dual cleavers, explosion-proof, spawns *only* inside the Abandoned Restaurant structure), Boxer Skeleton, Wise Iron Golem, Crazy Slime, Nameless Zombie, Berserk Iron Golem; Cleaver / Knuckles / Spiked Knuckles / Peach Wood Sword / Javelin / Boomerang / Saw / Slime Shield / Sealed Bags / Sprayer and more; the **Ender Sodium** set (ore, sword/pickaxe/shovel/axe/hoe, Spear at 1.5× iron-spear damage and Javelin with 2× iron-javelin durability and charged throwing); Explosive, Lightning and Charge enchantments; the Abandoned Restaurant and the Bedrock Arena structures; and a hidden easter-egg advancement *“Even Kung Fu Fears a Cleaver”*.
-
-Licensed under MIT.
+MIT, see [LICENSE](LICENSE).
